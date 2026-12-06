@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Web開発 on 学びの記録</title>
+		<link>http://localhost:1313/categories/web%E9%96%8B%E7%99%BA/</link>
+		<description>Recent content in Web開発 on 学びの記録</description>
+		<generator>Hugo</generator>
+		<language>ja-JP</language>
+		
+		
+		
+		
+			<lastBuildDate>Sat, 05 Dec 2026 00:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/categories/web%E9%96%8B%E7%99%BA/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Hugo のテンプレートの基本</title>
+				<link>http://localhost:1313/posts/hugo-template-basics/</link>
+				<pubDate>Fri, 20 Nov 2026 00:00:00 +0900</pubDate>
+				<guid>http://localhost:1313/posts/hugo-template-basics/</guid>
+				<description>&lt;p&gt;Hugo のテンプレート構成について学んだことをまとめます。&lt;/p&gt;&#xA;&lt;h2 id=&#34;ディレクトリ構成&#34;&gt;ディレクトリ構成&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;layouts/home.html&lt;/code&gt;、&lt;code&gt;layouts/page.html&lt;/code&gt;、&lt;code&gt;layouts/section.html&lt;/code&gt; などを置きます。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

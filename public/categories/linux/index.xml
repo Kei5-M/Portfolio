@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>Linux on 学びの記録</title>
+		<link>http://localhost:1313/categories/linux/</link>
+		<description>Recent content in Linux on 学びの記録</description>
+		<generator>Hugo</generator>
+		<language>ja-JP</language>
+		
+		
+		
+		
+			<lastBuildDate>Tue, 10 Nov 2026 00:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/categories/linux/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>Linux のパーミッションを整理する</title>
+				<link>http://localhost:1313/posts/linux-permissions/</link>
+				<pubDate>Tue, 10 Nov 2026 00:00:00 +0900</pubDate>
+				<guid>http://localhost:1313/posts/linux-permissions/</guid>
+				<description>&lt;p&gt;&lt;code&gt;chmod&lt;/code&gt; と &lt;code&gt;chown&lt;/code&gt; の基本を整理しました。&lt;/p&gt;&#xA;&lt;h2 id=&#34;パーミッションの表記&#34;&gt;パーミッションの表記&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;rwx&lt;/code&gt; の 3 文字が所有者・グループ・その他の 3 組並びます。&lt;/p&gt;&#xA;&lt;h2 id=&#34;数値表記&#34;&gt;数値表記&lt;/h2&gt;&#xA;&lt;p&gt;&lt;code&gt;755&lt;/code&gt; は所有者が &lt;code&gt;rwx&lt;/code&gt;、それ以外が &lt;code&gt;r-x&lt;/code&gt; です。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>

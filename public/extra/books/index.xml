@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>読書記録 on 学びの記録</title>
+		<link>http://localhost:1313/extra/books/</link>
+		<description>Recent content in 読書記録 on 学びの記録</description>
+		<generator>Hugo</generator>
+		<language>ja-JP</language>
+		
+		
+		
+		
+			<lastBuildDate>Sun, 15 Nov 2026 00:00:00 +0900</lastBuildDate>
+		
+			<atom:link href="http://localhost:1313/extra/books/index.xml" rel="self" type="application/rss+xml" />
+			<item>
+				<title>『（例）達人に学ぶ設計の本』を読んだ</title>
+				<link>http://localhost:1313/extra/books/sample-book/</link>
+				<pubDate>Sun, 15 Nov 2026 00:00:00 +0900</pubDate>
+				<guid>http://localhost:1313/extra/books/sample-book/</guid>
+				<description>&lt;p&gt;設計の考え方について学んだことをメモします。&lt;/p&gt;</description>
+			</item>
+	</channel>
+</rss>
