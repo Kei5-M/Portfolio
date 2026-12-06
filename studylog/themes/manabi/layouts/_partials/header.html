@@ -1,0 +1,7 @@
+{{- /* 下層ページ共通: 左上の小さな道しるべ（グローバルナビは置かない） */ -}}
+<header class="crumb">
+  <a href="{{ site.Home.RelPermalink }}">{{ site.Title }}</a>
+  {{- range .Ancestors.Reverse }}
+  {{- if not .IsHome }}<span class="sep">/</span><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+  {{- end }}
+</header>

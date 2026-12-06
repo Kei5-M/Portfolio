@@ -1,0 +1,16 @@
+{{- /*
+  広告を出してよいかを判定して bool を返す。
+  使い方: {{ if partial "ads/enabled.html" .Page }} ... {{ end }}
+  条件: params.adsense.client が設定済み かつ（本番ビルド または preview = true）
+        かつ ページの front matter で ads: false になっていない
+*/ -}}
+{{- $on := false -}}
+{{- with site.Params.adsense -}}
+  {{- if and .client (or hugo.IsProduction .preview) -}}
+    {{- $on = true -}}
+  {{- end -}}
+{{- end -}}
+{{- if eq $.Params.ads false -}}
+  {{- $on = false -}}
+{{- end -}}
+{{- return $on -}}

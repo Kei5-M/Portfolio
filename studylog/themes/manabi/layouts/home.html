@@ -1,0 +1,40 @@
+{{ define "main" }}
+{{- partial "ads/ads-txt.html" . -}}
+
+<header class="masthead">
+  <h1 class="masthead__name">{{ site.Title }}</h1>
+  {{- with site.Params.subtitle }}<p class="masthead__en">{{ . }}</p>{{ end }}
+</header>
+
+<nav class="menu" aria-label="メニュー">
+  <ul>
+    {{- range site.Menus.main }}
+    <li><a href="{{ .URL }}">{{ .Name }}</a></li>
+    {{- end }}
+  </ul>
+  {{- with site.Params.contact_url }}
+  <p class="menu__contact"><a href="{{ . }}" target="_blank" rel="noopener">お問い合わせ</a></p>
+  {{- end }}
+</nav>
+
+{{- /* 最近更新した記事（lastmod の新しい順） */}}
+{{- $sections := site.Params.home_sections | default (slice "posts" "extra") }}
+{{- $count := site.Params.recent_count | default 10 }}
+{{- $pages := (where site.RegularPages "Section" "in" $sections).ByLastmod.Reverse }}
+{{- with first $count $pages }}
+<section class="recent">
+  <h2 class="recent__title">最近の更新</h2>
+  <table class="index">
+    <tbody>
+    {{- range . }}
+      <tr>
+        <th scope="row" class="index__d"><time datetime="{{ .Lastmod.Format "2006-01-02" }}">{{ .Lastmod | time.Format "2006.1.2" }}</time></th>
+        <td class="index__t"><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></td>
+        <td class="index__n">{{ partial "label.html" . }}</td>
+      </tr>
+    {{- end }}
+    </tbody>
+  </table>
+</section>
+{{- end }}
+{{ end }}

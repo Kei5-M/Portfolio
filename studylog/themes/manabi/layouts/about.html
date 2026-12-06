@@ -1,0 +1,27 @@
+{{- /* 経歴ページ（content/about.md で layout: about を指定） */ -}}
+{{ define "main" }}
+<h1 class="page-title">{{ .Title }}</h1>
+
+<article class="about">
+  {{- with site.Params.author }}
+  <p class="about__name">{{ .name }}</p>
+  {{- with .name_en }}<p class="about__en">{{ . }}</p>{{ end }}
+  {{- end }}
+
+  {{- with .Params.career }}
+  <table class="index career">
+    <tbody>
+      {{- range . }}
+      <tr><th scope="row" class="index__y">{{ .when }}</th><td>{{ .what }}</td></tr>
+      {{- end }}
+    </tbody>
+  </table>
+  {{- end }}
+
+  <div class="content">
+    {{ .Content }}
+  </div>
+
+  <p class="about__updated">{{ .Lastmod | time.Format "2006.1.2" }}更新</p>
+</article>
+{{ end }}

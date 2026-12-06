@@ -1,0 +1,7 @@
+{{- /* カテゴリ別一覧。見た目は「学習記録」の一覧と同じで、上の切り替えだけが変わる */ -}}
+{{ define "main" }}
+<h1 class="page-title">{{ with site.GetPage "/posts" }}{{ .Title }}{{ else }}{{ .Parent.Title }}{{ end }}</h1>
+{{ partial "tabs.html" . }}
+{{- with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+{{ partial "yearly-list.html" .Pages }}
+{{ end }}

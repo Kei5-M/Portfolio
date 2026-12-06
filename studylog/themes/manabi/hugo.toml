@@ -1,0 +1,5 @@
+# テーマ設定
+[module]
+  [module.hugoVersion]
+    extended = false
+    min = '0.158.0'

@@ -1,0 +1,6 @@
+{{- /*
+  本文中の任意の位置に広告を入れる。
+  使い方: {{< ad >}}  または {{< ad "in_article" >}}
+*/ -}}
+{{- $slot := .Get 0 | default "in_article" -}}
+{{ partial "ads/ad-slot.html" (dict "page" .Page "slot" $slot) }}

@@ -1,0 +1,5 @@
+{{- /* 一覧の右列に出す補足（参考サイトの「監督名」の列にあたる） */ -}}
+{{- with .Params.book }}{{ .author }}
+{{- else }}{{ with .Params.trip }}{{ .destination }}
+{{- else }}{{ with .GetTerms "categories" }}{{ (index . 0).LinkTitle }}{{ end }}
+{{- end }}{{ end -}}

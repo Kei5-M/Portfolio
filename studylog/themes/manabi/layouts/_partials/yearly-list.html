@@ -1,0 +1,22 @@
+{{- /*
+  年ごとの一覧（年はその年の最初の行にだけ出す）。
+  使い方: {{ partial "yearly-list.html" .RegularPagesRecursive }}
+*/ -}}
+{{- with . }}
+<table class="index">
+  <tbody>
+  {{- range .GroupByDate "2006" }}
+    {{- $year := .Key }}
+    {{- range $i, $p := .Pages }}
+    <tr>
+      <th scope="row" class="index__y">{{ if eq $i 0 }}{{ $year }}{{ end }}</th>
+      <td class="index__t"><a href="{{ $p.RelPermalink }}">{{ $p.LinkTitle }}</a></td>
+      <td class="index__n">{{ partial "label.html" $p }}</td>
+    </tr>
+    {{- end }}
+  {{- end }}
+  </tbody>
+</table>
+{{- else }}
+<p class="empty">まだ記事がありません。</p>
+{{- end }}

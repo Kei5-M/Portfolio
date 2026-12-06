@@ -1,0 +1,10 @@
+{{- /*
+  広告表記（ステマ規制への対応）。pr: true、affiliate ショートコードの使用、
+  または book.affiliate_url の指定で自動表示。
+*/ -}}
+{{- $pr := .Params.pr -}}
+{{- if .HasShortcode "affiliate" }}{{ $pr = true }}{{ end -}}
+{{- with .Params.book }}{{ with .affiliate_url }}{{ $pr = true }}{{ end }}{{ end -}}
+{{- if $pr }}
+<p class="pr-notice">※ 本記事には広告（アフィリエイトリンク）が含まれます。</p>
+{{- end }}

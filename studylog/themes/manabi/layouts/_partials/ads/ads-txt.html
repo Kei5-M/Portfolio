@@ -1,0 +1,12 @@
+{{- /*
+  ads.txt をサイト直下に自動生成する（home.html から 1 回だけ呼ぶ）。
+  params.adsense.client が 'ca-pub-XXXX' のとき 'google.com, pub-XXXX, DIRECT, f08c47fec0942fa0' を出力。
+  static/ads.txt を置いた場合はそちらと重複するので、どちらか一方にすること。
+*/ -}}
+{{- with site.Params.adsense -}}
+  {{- with .client -}}
+    {{- $pub := strings.TrimPrefix "ca-" . -}}
+    {{- $txt := printf "google.com, %s, DIRECT, f08c47fec0942fa0\n" $pub -}}
+    {{- $_ := resources.FromString "ads.txt" $txt | resources.Publish -}}
+  {{- end -}}
+{{- end -}}

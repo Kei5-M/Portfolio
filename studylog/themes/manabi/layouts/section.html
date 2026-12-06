@@ -1,0 +1,7 @@
+{{ define "main" }}
+{{- $root := .FirstSection }}
+<h1 class="page-title">{{ $root.Title }}</h1>
+{{ partial "tabs.html" . }}
+{{- with .Content }}<div class="lead">{{ . }}</div>{{ end }}
+{{ partial "yearly-list.html" .RegularPagesRecursive }}
+{{ end }}

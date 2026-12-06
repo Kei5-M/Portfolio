@@ -1,0 +1,25 @@
+{{- /*
+  広告ユニット 1 枠。
+  使い方: {{ partial "ads/ad-slot.html" (dict "page" . "slot" "article_top") }}
+  slot は hugo.toml の [params.adsense.slots] のキー名。
+*/ -}}
+{{- $page := .page -}}
+{{- $slot := .slot -}}
+{{- $unit := "" -}}
+{{- with site.Params.adsense -}}{{- with .slots -}}{{- with index . $slot -}}{{- $unit = . -}}{{- end -}}{{- end -}}{{- end -}}
+
+{{- if and (partial "ads/enabled.html" $page) $unit -}}
+<aside class="ad ad--{{ $slot }}" aria-label="広告">
+  <span class="ad__label">スポンサーリンク</span>
+  <ins class="adsbygoogle" style="display:block"
+       data-ad-client="{{ site.Params.adsense.client }}"
+       data-ad-slot="{{ $unit }}"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</aside>
+{{- else if and (not hugo.IsProduction) (ne $page.Params.ads false) -}}
+  {{- with site.Params.adsense -}}{{- if .placeholder -}}
+<aside class="ad ad--placeholder" aria-hidden="true">広告枠: {{ $slot }}</aside>
+  {{- end -}}{{- end -}}
+{{- end -}}

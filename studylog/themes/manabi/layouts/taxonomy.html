@@ -1,0 +1,6 @@
+{{- /* /categories/ は学習記録の全件一覧と同じ表示にする */ -}}
+{{ define "main" }}
+<h1 class="page-title">{{ with site.GetPage "/posts" }}{{ .Title }}{{ else }}{{ .Title }}{{ end }}</h1>
+{{ partial "tabs.html" . }}
+{{ with site.GetPage "/posts" }}{{ partial "yearly-list.html" .RegularPagesRecursive }}{{ end }}
+{{ end }}

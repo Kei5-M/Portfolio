@@ -1,0 +1,6 @@
+{{- if or .PrevInSection .NextInSection }}
+<nav class="pager" aria-label="前後の記事">
+  {{- with .NextInSection }}<a href="{{ .RelPermalink }}">前へ　{{ .LinkTitle }}</a>{{ end }}
+  {{- with .PrevInSection }}<a href="{{ .RelPermalink }}">次へ　{{ .LinkTitle }}</a>{{ end }}
+</nav>
+{{- end }}

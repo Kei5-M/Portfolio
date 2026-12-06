@@ -1,0 +1,4 @@
+<footer class="foot">
+  {{- with site.GetPage "/privacy" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+  <span>&copy; {{ now.Year }} {{ with site.Params.author }}{{ .name }}{{ else }}{{ site.Title }}{{ end }}</span>
+</footer>

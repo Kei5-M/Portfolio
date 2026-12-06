@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="{{ site.Language.Locale | default "ja" }}">
+<head>
+  {{- partial "head.html" . }}
+</head>
+<body{{ if .IsHome }} class="is-home"{{ end }}>
+  <div class="wrap">
+    {{- if not .IsHome }}{{ partial "header.html" . }}{{ end }}
+    <main id="main">
+      {{- block "main" . }}{{ end }}
+    </main>
+    {{ partial "footer.html" . }}
+  </div>
+</body>
+</html>

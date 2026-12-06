@@ -1,0 +1,70 @@
+# =============================================================
+#  サイト設定（学習記録ブログ / シンプル版）
+#  必要バージョン: Hugo v0.158.0 以上
+# =============================================================
+baseURL = 'https://example.com/'
+title = '学びの記録'
+theme = 'manabi'
+
+defaultContentLanguage = 'ja'
+locale = 'ja-JP'
+hasCJKLanguage = true
+timeZone = 'Asia/Tokyo'
+enableRobotsTXT = true
+summaryLength = 60
+
+# 「最終更新日」の決定順（Git 管理なら enableGitInfo = true にして ':git' を先頭へ）
+[frontmatter]
+  lastmod = ['lastmod', ':default']
+
+# 学習記事の分類（カテゴリのみ。タグは使わない）
+[taxonomies]
+  category = 'categories'
+
+[markup]
+  [markup.highlight]
+    style = 'bw'            # 白黒のコードハイライト（サイトの色調に合わせる）
+  [markup.tableOfContents]
+    startLevel = 2
+    endLevel = 3
+
+# トップページに縦に並ぶメニュー（下層ページには出さない）
+[menus]
+  [[menus.main]]
+    name = '学習記録'
+    pageRef = '/posts'
+    weight = 10
+  [[menus.main]]
+    name = '番外編'
+    pageRef = '/extra'
+    weight = 20
+  [[menus.main]]
+    name = '経歴'
+    pageRef = '/about'
+    weight = 30
+
+[services]
+  [services.googleAnalytics]
+    id = ''
+
+[params]
+  subtitle = 'STUDY NOTES'      # サイト名の下の欧文（不要なら空に）
+  description = '日々の学習内容を記録する個人ブログです。'
+  recent_count = 10
+  home_sections = ['posts', 'extra']
+  contact_url = ''              # 外部フォームの URL。入れるとメニューの下に「お問い合わせ」
+  # images = ['images/ogp.png'] # static/images/ogp.png を置いたら有効化（SNS 共有用）
+
+  [params.author]
+    name = '山田 太郎'
+    name_en = 'Taro Yamada'
+
+  # ---- 収益化（Google AdSense）----
+  # 広告は記事ページの末尾（article_bottom）と、本文中に {{< ad >}} を書いた位置だけに出す。
+  [params.adsense]
+    client = ''                 # 例: 'ca-pub-1234567890123456'
+    preview = false
+    placeholder = true
+    [params.adsense.slots]
+      article_bottom = ''
+      in_article = ''

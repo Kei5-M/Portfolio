@@ -1,0 +1,19 @@
+{{- /* 番外編の基本情報。枠や色は付けず、本文前に小さな表として出す */ -}}
+{{- with .Params.book }}
+<dl class="facts">
+  {{- with .title }}<dt>書名</dt><dd>{{ . }}</dd>{{ end }}
+  {{- with .author }}<dt>著者</dt><dd>{{ . }}</dd>{{ end }}
+  {{- with .publisher }}<dt>出版社</dt><dd>{{ . }}</dd>{{ end }}
+  {{- with .finished }}<dt>読了</dt><dd>{{ . | time.Format "2006.1.2" }}</dd>{{ end }}
+  {{- with .affiliate_url }}<dt></dt><dd><a href="{{ . }}" target="_blank" rel="sponsored noopener">販売ページ</a></dd>{{ end }}
+</dl>
+{{- end }}
+
+{{- with .Params.trip }}
+<dl class="facts">
+  {{- with .destination }}<dt>行き先</dt><dd>{{ . }}</dd>{{ end }}
+  {{- $to := .to }}
+  {{- with .from }}<dt>期間</dt><dd>{{ . | time.Format "2006.1.2" }}{{ with $to }} – {{ . | time.Format "2006.1.2" }}{{ end }}</dd>{{ end }}
+  {{- with .transport }}<dt>移動</dt><dd>{{ . }}</dd>{{ end }}
+</dl>
+{{- end }}

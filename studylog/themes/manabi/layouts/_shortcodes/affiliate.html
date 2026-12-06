@@ -1,0 +1,13 @@
+{{- /*
+  アフィリエイトリンク（文字だけの控えめな表示）。使うと記事冒頭に広告表記が自動で付く。
+  使い方: {{< affiliate url="https://..." title="商品名" note="補足（任意）" >}}
+*/ -}}
+{{- with .Get "url" }}
+<p class="affiliate">
+  <span class="affiliate__pr">PR</span>
+  <a href="{{ . }}" target="_blank" rel="sponsored noopener">{{ $.Get "title" | default "販売ページ" }}</a>
+  {{- with $.Get "note" }}<span class="affiliate__note">{{ . }}</span>{{ end }}
+</p>
+{{- else }}
+{{- errorf "affiliate ショートコードには url が必要です: %s" $.Position }}
+{{- end }}

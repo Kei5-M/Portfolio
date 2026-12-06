@@ -1,0 +1,26 @@
+{{- /*
+  一覧ページ上部の切り替え（参考サイトの「映画 / TV / その他 / CM」にあたる）。
+  学習記録: すべて + カテゴリ  ／  番外編: すべて + 旅行記・読書記録
+*/ -}}
+{{- $items := slice }}
+{{- if in (slice "posts" "categories") .Section }}
+  {{- with site.GetPage "/posts" }}{{ $items = $items | append (dict "name" "すべて" "url" .RelPermalink) }}{{ end }}
+  {{- with site.Taxonomies.categories }}
+    {{- range .ByCount }}{{ $items = $items | append (dict "name" .Page.LinkTitle "url" .Page.RelPermalink) }}{{ end }}
+  {{- end }}
+{{- else if eq .Section "extra" }}
+  {{- with site.GetPage "/extra" }}
+    {{- $items = $items | append (dict "name" "すべて" "url" .RelPermalink) }}
+    {{- range .Sections }}{{ $items = $items | append (dict "name" .LinkTitle "url" .RelPermalink) }}{{ end }}
+  {{- end }}
+{{- end }}
+
+{{- if gt (len $items) 1 }}
+<nav class="tabs" aria-label="絞り込み">
+  <ul>
+    {{- range $items }}
+    <li><a href="{{ .url }}"{{ if eq .url $.RelPermalink }} aria-current="page"{{ end }}>{{ .name }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end }}

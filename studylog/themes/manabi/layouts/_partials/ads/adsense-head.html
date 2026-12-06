@@ -1,0 +1,4 @@
+{{- /* AdSense の読み込みスクリプト（自動広告を使う場合もこれだけで有効になる） */ -}}
+{{- if partial "ads/enabled.html" . -}}
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ site.Params.adsense.client }}" crossorigin="anonymous"></script>
+{{- end -}}

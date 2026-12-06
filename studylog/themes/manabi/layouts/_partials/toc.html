@@ -1,0 +1,6 @@
+{{- /* 目次は既定で出さない。長い記事だけ front matter に toc: true を書く */ -}}
+{{- if .Params.toc }}
+<nav class="toc" aria-label="目次">
+  {{ .TableOfContents }}
+</nav>
+{{- end }}
